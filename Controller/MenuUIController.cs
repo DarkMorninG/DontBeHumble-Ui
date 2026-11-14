@@ -27,9 +27,6 @@ namespace DBH.UI.Controller {
         private ConfirmButtonInput confirmButtonReleaseInput;
 
         [Grab]
-        private ConfirmProgressInput confirmProgressInput;
-
-        [Grab]
         private IncDecInput incDecInput;
 
         [Grab]
@@ -77,9 +74,9 @@ namespace DBH.UI.Controller {
             incDecInput.OnButtonPerformed += RawDirectionPressed;
             incDecInput.OnButtonCanceled += ResetIncDecInput;
             rawDirectionInput.OnButtonPerformed += RawUiInput;
-            confirmProgressInput.OnConfirmHoldAborted += ConfirmProgressAborted;
-            confirmProgressInput.OnConfirmProgress += ConfirmProgress;
-            confirmProgressInput.OnConfirmCompleted += ConfirmProgressCompleted;
+            confirmButtonReleaseInput.OnButtonCanceled += ConfirmProgressAborted;
+            confirmButtonReleaseInput.OnButtonStarted += ConfirmProgress;
+            confirmButtonReleaseInput.OnButtonCanceled += ConfirmProgressCompleted;
         }
 
         public void GoBack() {
@@ -280,8 +277,8 @@ namespace DBH.UI.Controller {
             CurrentMenu.Commit(new AudioPlayerDto(audioSources.Find(dto => dto.MenuActionType == MenuActionType.Commit).AudioSource));
         }
 
-        private void ConfirmProgress(int progress) {
-            CurrentMenu.CommitProgress(progress);
+        private void ConfirmProgress() {
+            CurrentMenu.CommitProgress(0);
         }
 
         private void ConfirmProgressCompleted() {
