@@ -89,6 +89,11 @@ namespace DBH.UI.Controller {
                 OnCloseMenu?.Invoke(lastMenuParent);
                 CurrentlyOpenMenus.RemoveLastItem();
                 CurrentlyOpenMenus.ForEach(parent => parent.Open());
+                var canvasToClose = FindCanvasInParent(lastMenuParent.transform);
+                if (CurrentlyOpenMenus.Select(parent => FindCanvasInParent(parent.transform)).Any(canvas => canvas == canvasToClose)) {
+                    canvasToClose.gameObject.SetActive(false);
+                }
+
                 if (CurrentlyOpenMenus.IsEmpty()) {
                     Close();
                 } else {
