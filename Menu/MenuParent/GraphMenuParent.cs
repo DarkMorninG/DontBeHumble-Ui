@@ -5,7 +5,6 @@ using DBH.UI.Controller;
 using UnityEngine;
 using UnityEngine.UI;
 using Vault;
-using Vault.BetterCoroutine;
 using Vault.Selector;
 
 namespace DBH.UI.Menu.MenuParent {
